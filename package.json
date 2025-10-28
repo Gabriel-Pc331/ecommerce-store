@@ -1,9 +1,9 @@
 {
-  "dependencies": {
-    "@nestjs/core": "^11.1.6",
-    "@nestjs/typeorm": "^11.0.0"
-  },
   "devDependencies": {
-    "@types/node": "^24.3.0"
+    "@types/node": "^24.9.1",
+    "vite": "^7.1.12"
+  },
+  "dependencies": {
+    "@react-router/dev": "^7.9.4"
   }
 }
