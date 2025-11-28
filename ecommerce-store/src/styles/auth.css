@@ -1,0 +1,79 @@
+/* =========================================
+   Padrão de telas de Autenticação
+   ========================================= */
+
+.auth-page {
+  width: 100%;
+  height: 100vh;
+  background: #f5f7ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-card {
+  background: white;
+  padding: 40px;
+  width: 420px;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.auth-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #3a3a3c;
+  margin-bottom: 25px;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #dce1f0;
+  background: #eef2ff;
+  border-radius: 10px;
+  margin-bottom: 15px;
+  font-size: 15px;
+  outline: none;
+}
+
+.auth-input:focus {
+  border-color: #6366f1;
+  background: #fff;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: none;
+  background: #5850ec;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 10px;
+}
+
+.auth-btn:hover {
+  background: #4438ca;
+}
+
+.auth-link {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #555;
+}
+
+.auth-link a {
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,72 @@
+.home-root {
+  padding: 10px 0 30px;
+}
+
+.home-header {
+  margin-bottom: 16px;
+}
+
+.home-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.home-subtitle {
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+/* CATEGORIAS */
+
+.home-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+
+.cat-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.cat-pill-active {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+/* BUSCA */
+
+.home-search {
+  margin-bottom: 18px;
+}
+
+.home-search input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+}
+
+/* PRODUTOS */
+
+.home-products {
+  margin-top: 4px;
+}
+
+.home-empty {
+  color: #6b7280;
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px;
+}

@@ -1,0 +1,95 @@
+.app-root {
+  min-height: 100vh;
+  background: #f3f4f6;
+}
+
+/* HEADER */
+
+.app-header {
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+}
+
+.app-header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-logo {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.app-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.95rem;
+}
+
+.app-nav a {
+  color: #111827;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.app-nav a:hover {
+  color: #2563eb;
+}
+
+.app-user-email {
+  background: #e5e7eb;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.app-btn-secondary {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.app-btn-secondary:hover {
+  background: #1d4ed8;
+}
+
+.app-cart-pill {
+  background: #111827;
+  color: #f9fafb;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+/* LAYOUT PRINCIPAL */
+
+.app-layout-main {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+}
+
+.app-page {
+  background: transparent;
+}
+
+.app-sidebar {
+  position: sticky;
+  top: 100px;
+}
