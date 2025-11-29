@@ -9,7 +9,7 @@ export function MyOrders() {
   const { user } = useAuth();
   const [ratings, setRatings] = useState<RatingsMap>({});
 
-  // Carrega avaliações salvas no localStorage para o usuário logado
+  // Carrega avaliações salvas
   useEffect(() => {
     if (!user) return;
     const key = `ecommerce-ratings-${user.id}`;
@@ -38,17 +38,20 @@ export function MyOrders() {
     persistRatings(next);
   }
 
-  if (isLoading) return <p>Carregando...</p>;
-  if (!orders?.length) return <p>Você ainda não tem pedidos.</p>;
+  if (isLoading) return <p>Carregando pedidos...</p>;
+  if (!orders || orders.length === 0)
+    return <p>Você ainda não tem pedidos.</p>;
 
   return (
     <div>
       <h1 className="page-title">Meus pedidos</h1>
+
       <div className="orders-list">
         {orders.map((order) => (
           <div key={order.id} className="order-card">
             <div className="flex justify-between mb-2">
-              <span>Pedido #{order.id}</span>
+              <span><strong>Pedido #{order.id}</strong></span>
+
               <span className="text-xs text-muted">
                 {new Date(order.createdAt).toLocaleDateString()} —{" "}
                 {order.status}
@@ -56,24 +59,27 @@ export function MyOrders() {
             </div>
 
             <p className="text-sm mb-2">
-              Itens do pedido (apenas produtos comprados podem ser avaliados):
+              Itens do pedido (somente produtos comprados podem ser avaliados):
             </p>
+
             <ul className="text-xs" style={{ paddingLeft: 16 }}>
-              {order.items.map((i, idx) => {
-                const currentRating = ratings[i.productName] ?? 0;
+              {order.items.map((item, idx) => {
+                const productName = item.product.name;
+                const currentRating = ratings[productName] ?? 0;
+
                 return (
                   <li key={idx} style={{ marginBottom: 8 }}>
                     <div>
-                      {i.productName} x {i.quantity} — R${" "}
-                      {i.price.toFixed(2)}
+                      {productName} x {item.quantity} — R${" "}
+                      {Number(item.product.price).toFixed(2)}
                     </div>
-                    {/* Avaliação com estrelas disponível SOMENTE em produtos comprados */}
+
                     <div className="rating-stars" style={{ marginTop: 4 }}>
                       {[1, 2, 3, 4, 5].map((star) => (
                         <button
                           key={star}
                           type="button"
-                          onClick={() => handleRate(i.productName, star)}
+                          onClick={() => handleRate(productName, star)}
                           style={{
                             border: "none",
                             background: "transparent",
@@ -84,7 +90,6 @@ export function MyOrders() {
                             color:
                               star <= currentRating ? "#facc15" : "#d1d5db",
                           }}
-                          aria-label={`Avaliar ${i.productName} com ${star} estrela(s)`}
                         >
                           ★
                         </button>

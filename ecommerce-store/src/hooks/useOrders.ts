@@ -1,10 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../lib/api";
+import { useAuth } from "../contexts/AuthContext";
 
 export interface OrderItem {
-  productName: string;
+  product: {
+    id: string;
+    name: string;
+    price: number;
+  };
   quantity: number;
-  price: number;
+  total: number;
 }
 
 export interface Order {
@@ -12,15 +17,22 @@ export interface Order {
   createdAt: string;
   status: string;
   items: OrderItem[];
+  total: number;
 }
 
 export function useOrders() {
+  const { user } = useAuth();
+
   return useQuery<Order[]>({
-    queryKey: ["orders"],
+    queryKey: ["orders", user?.id],
+
+    enabled: !!user, // só busca quando tiver usuário
+
     queryFn: async () => {
-      const res = await api.get("/orders/my"); // ajuste se sua rota for outra
+      const res = await api.get(`/orders/customer/${user!.id}`);
       return res.data;
     },
+
     initialData: [],
   });
 }

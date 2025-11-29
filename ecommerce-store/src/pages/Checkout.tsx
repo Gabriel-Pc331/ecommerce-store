@@ -1,27 +1,35 @@
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../contexts/CartContext";
+import { useAuth } from "../contexts/AuthContext";
 import { api } from "../lib/api";
 import "./Checkout.css";
 
 export function Checkout() {
   const { items, totalPrice, clearCart } = useCart();
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   async function handleConfirm() {
     try {
+      if (!user) {
+        alert("Você precisa estar logado para finalizar o pedido.");
+        return;
+      }
+
       await api.post("/orders", {
+        customerId: user.id, // 🔥 AGORA ENVIA O CLIENTE!
         items: items.map((i) => ({
           productId: i.product.id,
           quantity: i.quantity,
-          price: Number(i.product.price),
         })),
       });
 
       clearCart();
       alert("Pedido realizado com sucesso!");
       navigate("/my-orders");
-    } catch (err) {
-      console.error(err);
+
+    } catch (err: any) {
+      console.error(err.response?.data || err);
       alert("Erro ao finalizar o pedido.");
     }
   }
